@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stationsbetrieb: Persönlichkeiten des Kalten Krieges</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #fff;
+    color: #000;
+    line-height: 1.6;
+    padding: 16px;
+    max-width: 800px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  h1 {
+    font-size: 1.6em;
+    border-bottom: 3px double #000;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 1.25em;
+    margin: 18px 0 8px 0;
+    border-bottom: 1px solid #000;
+    padding-bottom: 4px;
+  }
+
+  h3 {
+    font-size: 1.1em;
+    margin: 14px 0 6px 0;
+    text-decoration: underline;
+  }
+
+  p { margin-bottom: 10px; }
+
+  .station-header {
+    text-align: center;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    font-size: 1em;
+    font-family: inherit;
+    border: 2px solid #000;
+    background: #fff;
+    margin-bottom: 12px;
+  }
+
+  button {
+    background: #000;
+    color: #fff;
+    border: 2px solid #000;
+    padding: 12px 20px;
+    font-size: 1em;
+    font-family: inherit;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  button:hover { background: #fff; color: #000; }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .btn-secondary {
+    background: #fff;
+    color: #000;
+  }
+
+  .info-box {
+    border: 2px solid #000;
+    padding: 14px;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+
+  .person {
+    border: 1px solid #000;
+    padding: 12px;
+    margin-bottom: 12px;
+    background: #fff;
+  }
+
+  .person-name {
+    font-weight: bold;
+    font-size: 1.05em;
+    margin-bottom: 4px;
+  }
+
+  .person-role {
+    font-style: italic;
+    font-size: 0.9em;
+    margin-bottom: 8px;
+    border-bottom: 1px dashed #000;
+    padding-bottom: 6px;
+  }
+
+  .progress {
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 0.95em;
+    border: 1px solid #000;
+    padding: 6px;
+    background: #f5f5f5;
+  }
+
+  .question-text {
+    font-weight: bold;
+    margin-bottom: 14px;
+    font-size: 1.05em;
+  }
+
+  .answer {
+    display: block;
+    border: 2px solid #000;
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    background: #fff;
+    user-select: none;
+  }
+
+  .answer:hover { background: #f0f0f0; }
+  .answer.selected { background: #000; color: #fff; }
+  .answer.correct { background: #fff; color: #000; border-width: 4px; font-weight: bold; }
+  .answer.correct::before { content: "✓ "; }
+  .answer.wrong { background: #fff; color: #000; text-decoration: line-through; opacity: 0.6; }
+  .answer.wrong::before { content: "✗ "; }
+
+  .answer.disabled {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .feedback {
+    border: 2px solid #000;
+    padding: 10px;
+    margin: 10px 0;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  .score-display {
+    text-align: center;
+    border: 4px double #000;
+    padding: 20px;
+    margin: 16px 0;
+  }
+
+  .score-big {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin: 8px 0;
+  }
+
+  .score-label {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.85em;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.95em;
+  }
+
+  th, td {
+    border: 1px solid #000;
+    padding: 8px;
+    text-align: left;
+  }
+
+  th {
+    background: #000;
+    color: #fff;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    letter-spacing: 1px;
+  }
+
+  tr.own-group { font-weight: bold; background: #f0f0f0; }
+  tr.rank-1 td:first-child::before { content: "🥇 "; }
+  tr.rank-2 td:first-child::before { content: "🥈 "; }
+  tr.rank-3 td:first-child::before { content: "🥉 "; }
+
+  .footer-note {
+    text-align: center;
+    font-size: 0.8em;
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #000;
+    font-style: italic;
+  }
+
+  .loading {
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+  }
+
+  .error {
+    border: 2px solid #000;
+    padding: 10px;
+    margin: 10px 0;
+    background: #f0f0f0;
+    text-align: center;
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 10px; }
+    h1 { font-size: 1.3em; }
+    .score-big { font-size: 2em; }
+    th, td { padding: 6px; font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+
+<div class="station-header">Stationsbetrieb · Geschichte</div>
+<h1>Persönlichkeiten des Kalten Krieges</h1>
+
+<!-- ============ SCREEN 1: STARTSEITE ============ -->
+<div id="screen-start" class="screen active">
+  <div class="info-box">
+    <h3>Willkommen!</h3>
+    <p>An dieser Station lernt ihr die wichtigsten Persönlichkeiten des Kalten Krieges kennen. Anschließend testet ihr euer Wissen in einem Quiz.</p>
+    <p><strong>Ablauf:</strong></p>
+    <p>1. Wissenstext lesen<br>
+       2. 10 Quizfragen beantworten<br>
+       3. Ergebnis ins Scoreboard eintragen</p>
+  </div>
+
+  <h2>Gruppenname</h2>
+  <p>Tragt hier euren Gruppennamen ein:</p>
+  <input type="text" id="group-input" placeholder="z. B. Gruppe Adenauer" maxlength="30" autocomplete="off">
+  <button onclick="startInfo()">Weiter zum Wissenstext →</button>
+</div>
+
+<!-- ============ SCREEN 2: WISSENSTEXT ============ -->
+<div id="screen-info" class="screen">
+  <div class="progress">Schritt 1 von 3 · Wissenstext</div>
+
+  <h2>Die wichtigsten Persönlichkeiten</h2>
+  <p>Lest die folgenden Kurzbiografien aufmerksam durch. Die Informationen helfen euch beim anschließenden Quiz.</p>
+
+  <div class="person">
+    <div class="person-name">Harry S. Truman (1884–1972)</div>
+    <div class="person-role">33. Präsident der USA (1945–1953)</div>
+    <p>Truman übernahm nach dem Tod Roosevelts 1945 die Präsidentschaft und entschied über den Atombombenabwurf auf Hiroshima und Nagasaki. Er prägte die <strong>Truman-Doktrin</strong> (1947), in der er die Eindämmung des Kommunismus zum Ziel der US-Außenpolitik erklärte. Unter ihm begann auch der <strong>Marshallplan</strong>, ein umfangreiches Wirtschaftshilfeprogramm für Westeuropa. Truman ordnete während der Berlin-Blockade 1948/49 die Luftbrücke an.</p>
+  </div>
+
+  <div class="person">
+    <div class="person-name">Josef Stalin (1878–1953)</div>
+    <div class="person-role">Diktator der Sowjetunion (1924–1953)</div>
+    <p>Stalin führte die Sowjetunion durch den Zweiten Weltkrieg und etablierte nach 1945 die kommunistische Herrschaft in den osteuropäischen Staaten („Ostblock"). Er ließ 1948/49 <strong>Westberlin blockieren</strong>, um die Westmächte zum Rückzug zu zwingen. Sein Regime war durch politische Säuberungen, den Gulag und einen ausgeprägten Personenkult geprägt. Stalin starb 1953.</p>
+  </div>
+
+  <div class="person">
+    <div class="person-name">Nikita Chruschtschow (1894–1971)</div>
+    <div class="person-role">Generalsekretär der KPdSU (1953–1964)</div>
+    <p>Chruschtschow übernahm nach Stalins Tod die Macht und leitete mit seiner <strong>Geheimrede 1956</strong> die Entstalinisierung ein, in der er Stalins Verbrechen offen anprangerte. In seine Amtszeit fielen der Bau der <strong>Berliner Mauer</strong> (1961) und die <strong>Kubakrise</strong> (1962), die die Welt an den Rand eines Atomkriegs brachte. 1964 wurde er entmachtet.</p>
+  </div>
+
+  <div class="person">
+    <div class="person-name">John F. Kennedy (1917–1963)</div>
+    <div class="person-role">35. Präsident der USA (1961–1963)</div>
+    <p>Kennedy war der jüngste je gewählte US-Präsident. Während der <strong>Kubakrise 1962</strong> verhängte er eine Seeblockade gegen Kuba und zwang die Sowjetunion zum Abzug ihrer Atomraketen. Berühmt wurde sein Berlin-Besuch 1963 mit dem Satz <em>„Ich bin ein Berliner"</em>. Kennedy wurde am 22. November 1963 in Dallas ermordet.</p>
+  </div>
+
+  <div class="person">
+    <div class="person-name">Konrad Adenauer (1876–1967)</div>
+    <div class="person-role">1. Bundeskanzler der BRD (1949–1963)</div>
+    <p>Adenauer (CDU) führte die junge Bundesrepublik konsequent in den <strong>Westen</strong>: Beitritt zur NATO 1955, Gründungsmitglied der EWG 1957. Er setzte auf die <strong>Westintegration</strong> und die Aussöhnung mit Frankreich (Élysée-Vertrag 1963). Eine Wiedervereinigung Deutschlands sah er nur unter westlichen Bedingungen vor. Seine Politik wurde als „Kanzlerdemokratie" bezeichnet.</p>
+  </div>
+
+  <div class="person">
+    <div class="person-name">Willy Brandt (1913–1992)</div>
+    <div class="person-role">4. Bundeskanzler der BRD (1969–1974)</div>
+    <p>Brandt (SPD) war zuvor Regierender Bürgermeister von Berlin (während des Mauerbaus 1961). Als Kanzler leitete er die <strong>Neue Ostpolitik</strong> ein („Wandel durch Annäherung"): Verträge mit Moskau, Warschau und Prag. Sein <strong>Kniefall von Warschau</strong> 1970 wurde zum weltweiten Symbol der Versöhnung. 1971 erhielt er den Friedensnobelpreis. Er trat 1974 nach der Guillaume-Affäre zurück.</p>
+  </div>
+
+  <button onclick="startQuiz()">Quiz starten →</button>
+  <button class="btn-secondary" onclick="backToStart()">← Zurück</button>
+</div>
+
+<!-- ============ SCREEN 3: QUIZ ============ -->
+<div id="screen-quiz" class="screen">
+  <div class="progress">Schritt 2 von 3 · <span id="quiz-progress">Frage 1 von 10</span></div>
+  <div id="quiz-content"></div>
+</div>
+
+<!-- ============ SCREEN 4: AUSWERTUNG ============ -->
+<div id="screen-result" class="screen">
+  <div class="progress">Schritt 3 von 3 · Auswertung</div>
+
+  <div class="score-display">
+    <div class="score-label">Eure Punktzahl</div>
+    <div class="score-big"><span id="final-score">0</span> / 10</div>
+    <div class="score-label" id="grade-text">Gut gemacht!</div>
+  </div>
+
+  <h2>Scoreboard</h2>
+  <p>Alle Gruppen, die diese Station bereits absolviert haben:</p>
+  <div id="scoreboard-container">
+    <div class="loading">Lade Scoreboard…</div>
+  </div>
+
+  <button class="btn-secondary" onclick="reloadScoreboard()">↻ Scoreboard aktualisieren</button>
+  <button onclick="restart()">Neue Gruppe starten</button>
+
+  <div class="footer-note">
+    Stationsbetrieb Kalter Krieg · Persönlichkeiten
+  </div>
+</div>
+
+<script>
+// ============ QUIZ-DATEN ============
+const questions = [
+  {
+    q: "Welcher US-Präsident verkündete 1947 die nach ihm benannte Doktrin zur Eindämmung des Kommunismus?",
+    a: ["John F. Kennedy", "Harry S. Truman", "Franklin D. Roosevelt", "Dwight D. Eisenhower"],
+    correct: 1
+  },
+  {
+    q: "Wer war von 1949 bis 1963 erster Bundeskanzler der Bundesrepublik Deutschland?",
+    a: ["Willy Brandt", "Helmut Schmidt", "Konrad Adenauer", "Ludwig Erhard"],
+    correct: 2
+  },
+  {
+    q: "Welcher sowjetische Politiker leitete 1956 mit seiner Geheimrede die Entstalinisierung ein?",
+    a: ["Leonid Breschnew", "Josef Stalin", "Michail Gorbatschow", "Nikita Chruschtschow"],
+    correct: 3
+  },
+  {
+    q: "Wer ließ 1948/49 Westberlin blockieren?",
+    a: ["Stalin", "Chruschtschow", "Lenin", "Breschnew"],
+    correct: 0
+  },
+  {
+    q: "Von welchem Bundeskanzler stammt die „Neue Ostpolitik" und der berühmte Kniefall von Warschau?",
+    a: ["Konrad Adenauer", "Helmut Kohl", "Willy Brandt", "Kurt Georg Kiesinger"],
+    correct: 2
+  },
+  {
+    q: "Welcher Präsident sagte 1963 in Berlin den berühmten Satz „Ich bin ein Berliner"?",
+    a: ["Harry S. Truman", "Lyndon B. Johnson", "Richard Nixon", "John F. Kennedy"],
+    correct: 3
+  },
+  {
+    q: "Während welcher Krise verhängte Kennedy 1962 eine Seeblockade gegen Kuba?",
+    a: ["Berlin-Blockade", "Kubakrise", "Suezkrise", "Ungarn-Aufstand"],
+    correct: 1
+  },
+  {
+    q: "Welche außenpolitische Linie verfolgte Adenauer konsequent?",
+    a: ["Bündnislosigkeit", "Annäherung an die Sowjetunion", "Westintegration", "Wiedervereinigung um jeden Preis"],
+    correct: 2
+  },
+  {
+    q: "Wer war Regierender Bürgermeister von Berlin, als 1961 die Mauer gebaut wurde?",
+    a: ["Konrad Adenauer", "Willy Brandt", "Ernst Reuter", "Richard von Weizsäcker"],
+    correct: 1
+  },
+  {
+    q: "Welcher Politiker erhielt 1971 für seine Entspannungspolitik den Friedensnobelpreis?",
+    a: ["Konrad Adenauer", "John F. Kennedy", "Willy Brandt", "Nikita Chruschtschow"],
+    correct: 2
+  }
+];
+
+// ============ STATE ============
+let groupName = "";
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+// ============ SCREEN MANAGEMENT ============
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ============ START ============
+function startInfo() {
+  const input = document.getElementById('group-input');
+  const name = input.value.trim();
+  if (!name) {
+    alert('Bitte gebt einen Gruppennamen ein!');
+    input.focus();
+    return;
+  }
+  groupName = name;
+  showScreen('screen-info');
+}
+
+function backToStart() {
+  showScreen('screen-start');
+}
+
+function startQuiz() {
+  currentQuestion = 0;
+  score = 0;
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+// ============ QUIZ ============
+function renderQuestion() {
+  answered = false;
+  const q = questions[currentQuestion];
+  document.getElementById('quiz-progress').textContent = `Frage ${currentQuestion + 1} von ${questions.length}`;
+
+  let html = `<div class="question-text">${q.q}</div>`;
+  q.a.forEach((answer, i) => {
+    html += `<div class="answer" onclick="selectAnswer(${i})" id="answer-${i}">${String.fromCharCode(65 + i)}) ${answer}</div>`;
+  });
+  html += `<div id="feedback-container"></div>`;
+  html += `<button id="next-btn" onclick="nextQuestion()" disabled>Weiter →</button>`;
+
+  document.getElementById('quiz-content').innerHTML = html;
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+
+  const q = questions[currentQuestion];
+  const answers = document.querySelectorAll('.answer');
+
+  answers.forEach((el, i) => {
+    el.classList.add('disabled');
+    if (i === q.correct) el.classList.add('correct');
+    else if (i === idx) el.classList.add('wrong');
+  });
+
+  const isCorrect = idx === q.correct;
+  if (isCorrect) score++;
+
+  const fb = document.getElementById('feedback-container');
+  fb.innerHTML = `<div class="feedback">${isCorrect ? '✓ Richtig!' : '✗ Leider falsch. Richtige Antwort: ' + String.fromCharCode(65 + q.correct)}</div>`;
+
+  document.getElementById('next-btn').disabled = false;
+}
+
+function nextQuestion() {
+  currentQuestion++;
+  if (currentQuestion >= questions.length) {
+    finishQuiz();
+  } else {
+    renderQuestion();
+  }
+}
+
+// ============ ERGEBNIS ============
+async function finishQuiz() {
+  document.getElementById('final-score').textContent = score;
+
+  let grade = "";
+  if (score === 10) grade = "Hervorragend! 🏆";
+  else if (score >= 8) grade = "Sehr gut!";
+  else if (score >= 6) grade = "Gut gemacht!";
+  else if (score >= 4) grade = "Da geht noch was!";
+  else grade = "Lest den Text nochmal in Ruhe!";
+  document.getElementById('grade-text').textContent = grade;
+
+  showScreen('screen-result');
+
+  // Eintrag speichern
+  await saveScore();
+  await loadScoreboard();
+}
+
+// ============ SCOREBOARD (PERSISTENT STORAGE) ============
+async function saveScore() {
+  try {
+    const entry = {
+      group: groupName,
+      score: score,
+      timestamp: Date.now()
+    };
+    // Eindeutiger Key pro Eintrag
+    const key = `score:${Date.now()}:${Math.random().toString(36).substring(2, 8)}`;
+    await window.storage.set(key, JSON.stringify(entry), true); // shared = true
+  } catch (err) {
+    console.error('Speichern fehlgeschlagen:', err);
+  }
+}
+
+async function loadScoreboard() {
+  const container = document.getElementById('scoreboard-container');
+  container.innerHTML = '<div class="loading">Lade Scoreboard…</div>';
+
+  try {
+    const list = await window.storage.list('score:', true);
+    if (!list || !list.keys || list.keys.length === 0) {
+      container.innerHTML = '<div class="error">Noch keine Einträge vorhanden.</div>';
+      return;
+    }
+
+    // Alle Einträge laden
+    const entries = [];
+    for (const key of list.keys) {
+      try {
+        const result = await window.storage.get(key, true);
+        if (result && result.value) {
+          entries.push(JSON.parse(result.value));
+        }
+      } catch (e) {
+        // Einzelner Eintrag fehlerhaft – überspringen
+      }
+    }
+
+    if (entries.length === 0) {
+      container.innerHTML = '<div class="error">Noch keine Einträge vorhanden.</div>';
+      return;
+    }
+
+    // Sortieren: nach Punkten (absteigend), dann nach Zeit (aufsteigend = früher = besser)
+    entries.sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      return a.timestamp - b.timestamp;
+    });
+
+    let html = '<table><thead><tr><th>Rang</th><th>Gruppe</th><th>Punkte</th></tr></thead><tbody>';
+    entries.forEach((e, i) => {
+      const isOwn = e.group === groupName && e.score === score;
+      const rankClass = i < 3 ? `rank-${i + 1}` : '';
+      const ownClass = isOwn ? 'own-group' : '';
+      const cls = [rankClass, ownClass].filter(Boolean).join(' ');
+      const safeName = escapeHtml(e.group);
+      html += `<tr class="${cls}"><td>${i + 1}</td><td>${safeName}</td><td>${e.score} / 10</td></tr>`;
+    });
+    html += '</tbody></table>';
+    container.innerHTML = html;
+  } catch (err) {
+    console.error('Scoreboard laden fehlgeschlagen:', err);
+    container.innerHTML = '<div class="error">Scoreboard konnte nicht geladen werden.</div>';
+  }
+}
+
+async function reloadScoreboard() {
+  await loadScoreboard();
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+// ============ NEUSTART ============
+function restart() {
+  groupName = "";
+  currentQuestion = 0;
+  score = 0;
+  document.getElementById('group-input').value = "";
+  showScreen('screen-start');
+}
+</script>
+</body>
+</html>
