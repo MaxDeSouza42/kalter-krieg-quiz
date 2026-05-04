@@ -1,420 +1,710 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Stationsbetrieb: Persönlichkeiten des Kalten Krieges</title>
+<title>STRENG GEHEIM · Persönlichkeiten des Kalten Krieges</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap');
+
+  :root {
+    --paper: #e8dfc9;
+    --paper-dark: #d4c8a8;
+    --ink: #1a1612;
+    --ink-faded: #3d342a;
+    --red-stamp: #8b1a1a;
+    --blue-stamp: #1a3a6b;
+    --shadow: rgba(60, 40, 20, 0.3);
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  body {
-    font-family: Georgia, 'Times New Roman', serif;
-    background: #fff;
-    color: #000;
-    line-height: 1.6;
-    padding: 16px;
-    max-width: 800px;
-    margin: 0 auto;
+  html, body {
+    background: #2a2520;
     min-height: 100vh;
   }
 
-  h1 {
-    font-size: 1.6em;
-    border-bottom: 3px double #000;
-    padding-bottom: 8px;
-    margin-bottom: 16px;
+  body {
+    font-family: 'Courier Prime', 'Courier New', monospace;
+    color: var(--ink);
+    line-height: 1.55;
+    padding: 12px;
+    font-size: 15px;
+  }
+
+  .paper {
+    max-width: 720px;
+    margin: 0 auto;
+    background: var(--paper);
+    background-image:
+      radial-gradient(ellipse at 20% 10%, rgba(120, 80, 40, 0.15) 0%, transparent 40%),
+      radial-gradient(ellipse at 80% 90%, rgba(120, 80, 40, 0.18) 0%, transparent 50%),
+      radial-gradient(circle at 60% 30%, rgba(80, 50, 20, 0.08) 0%, transparent 30%),
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(60, 40, 20, 0.02) 2px, rgba(60, 40, 20, 0.02) 4px);
+    padding: 24px 22px;
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,0.1),
+      0 4px 20px var(--shadow),
+      inset 0 0 80px rgba(120, 80, 40, 0.1);
+    position: relative;
+    border: 1px solid rgba(60, 40, 20, 0.2);
+  }
+
+  .paper::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    right: 18px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, transparent 30%, rgba(120, 70, 30, 0.18) 35%, rgba(120, 70, 30, 0.08) 50%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .classified {
     text-align: center;
+    border-top: 3px double var(--ink);
+    border-bottom: 3px double var(--ink);
+    padding: 6px;
+    margin-bottom: 18px;
+    font-family: 'Special Elite', 'Courier Prime', monospace;
+    font-size: 0.75em;
+    letter-spacing: 4px;
+    font-weight: bold;
+  }
+
+  .file-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75em;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 6px;
+    letter-spacing: 1px;
+  }
+
+  h1 {
+    font-family: 'Special Elite', monospace;
+    font-size: 1.6em;
+    text-align: center;
+    margin: 14px 0 8px 0;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .subtitle {
+    text-align: center;
+    font-size: 0.8em;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    color: var(--ink-faded);
   }
 
   h2 {
-    font-size: 1.25em;
-    margin: 18px 0 8px 0;
-    border-bottom: 1px solid #000;
-    padding-bottom: 4px;
+    font-family: 'Special Elite', monospace;
+    font-size: 1.15em;
+    margin: 16px 0 8px 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 3px;
   }
 
-  h3 {
-    font-size: 1.1em;
-    margin: 14px 0 6px 0;
-    text-decoration: underline;
+  p { margin-bottom: 9px; }
+
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    font-size: 1em;
+    font-family: 'Courier Prime', monospace;
+    border: none;
+    border-bottom: 2px solid var(--ink);
+    background: transparent;
+    margin-bottom: 12px;
+    color: var(--ink);
+    letter-spacing: 1px;
   }
 
-  p { margin-bottom: 10px; }
+  input[type="text"]:focus, input[type="password"]:focus {
+    outline: none;
+    background: rgba(255, 255, 220, 0.4);
+  }
 
-  .station-header {
-    text-align: center;
-    font-size: 0.85em;
+  .input-label {
+    display: block;
+    font-size: 0.8em;
     text-transform: uppercase;
     letter-spacing: 2px;
     margin-bottom: 4px;
-  }
-
-  .screen { display: none; }
-  .screen.active { display: block; }
-
-  input[type="text"] {
-    width: 100%;
-    padding: 12px;
-    font-size: 1em;
-    font-family: inherit;
-    border: 2px solid #000;
-    background: #fff;
-    margin-bottom: 12px;
+    color: var(--ink-faded);
   }
 
   button {
-    background: #000;
-    color: #fff;
-    border: 2px solid #000;
-    padding: 12px 20px;
-    font-size: 1em;
-    font-family: inherit;
+    background: var(--ink);
+    color: var(--paper);
+    border: 2px solid var(--ink);
+    padding: 12px 18px;
+    font-size: 0.95em;
+    font-family: 'Special Elite', monospace;
     cursor: pointer;
     width: 100%;
     margin-top: 8px;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 3px;
+    transition: all 0.15s;
+    box-shadow: 3px 3px 0 var(--ink-faded);
   }
 
-  button:hover { background: #fff; color: #000; }
-  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  button:hover, button:focus {
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0 var(--ink-faded);
+  }
+
+  button:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+  }
+
+  button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
 
   .btn-secondary {
-    background: #fff;
-    color: #000;
+    background: transparent;
+    color: var(--ink);
   }
 
-  .info-box {
-    border: 2px solid #000;
-    padding: 14px;
+  .dossier {
+    border: 1px solid var(--ink);
+    padding: 12px 14px;
     margin-bottom: 14px;
-    background: #fff;
+    background: rgba(255, 250, 230, 0.4);
+    position: relative;
   }
 
-  .person {
-    border: 1px solid #000;
-    padding: 12px;
-    margin-bottom: 12px;
-    background: #fff;
-  }
-
-  .person-name {
-    font-weight: bold;
-    font-size: 1.05em;
+  .dossier-id {
+    font-size: 0.7em;
+    letter-spacing: 2px;
+    color: var(--ink-faded);
     margin-bottom: 4px;
   }
 
-  .person-role {
-    font-style: italic;
-    font-size: 0.9em;
-    margin-bottom: 8px;
-    border-bottom: 1px dashed #000;
-    padding-bottom: 6px;
+  .dossier-name {
+    font-family: 'Special Elite', monospace;
+    font-weight: bold;
+    font-size: 1.1em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
   }
 
-  .progress {
+  .dossier-role {
+    font-style: italic;
+    font-size: 0.88em;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--ink-faded);
+  }
+
+  .progress-bar {
     text-align: center;
-    margin-bottom: 12px;
-    font-size: 0.95em;
-    border: 1px solid #000;
-    padding: 6px;
-    background: #f5f5f5;
+    margin-bottom: 14px;
+    font-size: 0.78em;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: 1px solid var(--ink);
+    padding: 5px;
+    background: rgba(255, 250, 230, 0.3);
   }
 
   .question-text {
     font-weight: bold;
     margin-bottom: 14px;
-    font-size: 1.05em;
+    font-size: 1.02em;
+    padding: 12px;
+    border-left: 4px solid var(--ink);
+    background: rgba(255, 250, 230, 0.4);
+  }
+
+  .question-num {
+    display: block;
+    font-family: 'Special Elite', monospace;
+    font-size: 0.75em;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+    color: var(--ink-faded);
   }
 
   .answer {
     display: block;
-    border: 2px solid #000;
-    padding: 12px;
-    margin-bottom: 10px;
+    border: 2px solid var(--ink);
+    padding: 11px 14px;
+    margin-bottom: 9px;
     cursor: pointer;
-    background: #fff;
+    background: rgba(255, 250, 230, 0.3);
     user-select: none;
+    transition: all 0.1s;
+    font-size: 0.95em;
   }
 
-  .answer:hover { background: #f0f0f0; }
-  .answer.selected { background: #000; color: #fff; }
-  .answer.correct { background: #fff; color: #000; border-width: 4px; font-weight: bold; }
-  .answer.correct::before { content: "✓ "; }
-  .answer.wrong { background: #fff; color: #000; text-decoration: line-through; opacity: 0.6; }
-  .answer.wrong::before { content: "✗ "; }
+  .answer:hover { background: rgba(255, 250, 230, 0.7); transform: translateX(2px); }
 
-  .answer.disabled {
-    cursor: default;
-    pointer-events: none;
+  .answer.correct {
+    background: rgba(255, 250, 230, 0.7);
+    border: 3px solid var(--ink);
+    font-weight: bold;
+    position: relative;
   }
+  .answer.correct::after {
+    content: "✓ KORREKT";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-8deg);
+    color: var(--blue-stamp);
+    border: 2px solid var(--blue-stamp);
+    padding: 1px 6px;
+    font-size: 0.7em;
+    letter-spacing: 1px;
+    background: rgba(255, 250, 230, 0.9);
+  }
+
+  .answer.wrong {
+    opacity: 0.5;
+    text-decoration: line-through;
+  }
+
+  .answer.wrong-selected {
+    background: rgba(139, 26, 26, 0.1);
+    text-decoration: line-through;
+    position: relative;
+  }
+  .answer.wrong-selected::after {
+    content: "✗ FALSCH";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%) rotate(6deg);
+    color: var(--red-stamp);
+    border: 2px solid var(--red-stamp);
+    padding: 1px 6px;
+    font-size: 0.7em;
+    letter-spacing: 1px;
+    background: rgba(255, 250, 230, 0.9);
+    text-decoration: none;
+  }
+
+  .answer.disabled { cursor: default; pointer-events: none; }
 
   .feedback {
-    border: 2px solid #000;
+    border: 2px solid var(--ink);
     padding: 10px;
-    margin: 10px 0;
+    margin: 12px 0;
     text-align: center;
-    font-weight: bold;
+    font-family: 'Special Elite', monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.9em;
   }
 
-  .score-display {
+  .result-block {
     text-align: center;
-    border: 4px double #000;
+    border: 3px double var(--ink);
     padding: 20px;
     margin: 16px 0;
+    background: rgba(255, 250, 230, 0.5);
   }
 
-  .score-big {
-    font-size: 2.5em;
-    font-weight: bold;
-    margin: 8px 0;
-  }
-
-  .score-label {
+  .result-label {
+    font-family: 'Special Elite', monospace;
     text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.78em;
+  }
+
+  .result-score {
+    font-family: 'Special Elite', monospace;
+    font-size: 3em;
+    margin: 8px 0;
+    letter-spacing: 4px;
+  }
+
+  .result-grade {
+    font-family: 'Special Elite', monospace;
+    font-size: 0.95em;
     letter-spacing: 2px;
-    font-size: 0.85em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .code-box {
+    border: 3px dashed var(--red-stamp);
+    padding: 16px;
+    margin: 18px 0;
+    background: rgba(139, 26, 26, 0.04);
+    text-align: center;
+  }
+
+  .code-box-label {
+    font-family: 'Special Elite', monospace;
+    color: var(--red-stamp);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.78em;
+    margin-bottom: 6px;
+  }
+
+  .code-display {
+    font-family: 'Special Elite', monospace;
+    font-size: 1.6em;
+    letter-spacing: 4px;
+    color: var(--red-stamp);
+    font-weight: bold;
+    word-break: break-all;
+    padding: 8px;
+  }
+
+  .code-hint {
+    font-size: 0.78em;
+    margin-top: 8px;
+    font-style: italic;
+    color: var(--ink-faded);
   }
 
   table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 10px;
-    font-size: 0.95em;
+    font-size: 0.92em;
   }
 
   th, td {
-    border: 1px solid #000;
-    padding: 8px;
+    border: 1px solid var(--ink);
+    padding: 7px 8px;
     text-align: left;
   }
 
   th {
-    background: #000;
-    color: #fff;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Special Elite', monospace;
     text-transform: uppercase;
-    font-size: 0.85em;
+    font-size: 0.75em;
+    letter-spacing: 2px;
+  }
+
+  tr.own-group {
+    background: rgba(255, 240, 100, 0.4);
+    font-weight: bold;
+  }
+
+  .teacher-link {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.75em;
+    letter-spacing: 1px;
+    color: var(--ink-faded);
+  }
+
+  .teacher-link a {
+    color: var(--ink-faded);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .delete-btn {
+    background: transparent;
+    color: var(--red-stamp);
+    border: 1px solid var(--red-stamp);
+    padding: 3px 8px;
+    width: auto;
+    font-size: 0.75em;
+    margin: 0;
+    box-shadow: none;
     letter-spacing: 1px;
   }
 
-  tr.own-group { font-weight: bold; background: #f0f0f0; }
-  tr.rank-1 td:first-child::before { content: "🥇 "; }
-  tr.rank-2 td:first-child::before { content: "🥈 "; }
-  tr.rank-3 td:first-child::before { content: "🥉 "; }
-
   .footer-note {
     text-align: center;
-    font-size: 0.8em;
-    margin-top: 20px;
+    font-size: 0.72em;
+    margin-top: 22px;
     padding-top: 10px;
-    border-top: 1px solid #000;
+    border-top: 1px solid var(--ink-faded);
     font-style: italic;
+    letter-spacing: 1px;
+    color: var(--ink-faded);
   }
 
-  .loading {
-    text-align: center;
-    padding: 20px;
-    font-style: italic;
-  }
-
-  .error {
-    border: 2px solid #000;
-    padding: 10px;
-    margin: 10px 0;
-    background: #f0f0f0;
-    text-align: center;
+  .perforation {
+    border-top: 1px dashed var(--ink);
+    margin: 18px 0;
   }
 
   @media (max-width: 480px) {
-    body { padding: 10px; }
-    h1 { font-size: 1.3em; }
-    .score-big { font-size: 2em; }
-    th, td { padding: 6px; font-size: 0.85em; }
+    body { padding: 6px; font-size: 14px; }
+    .paper { padding: 18px 14px; }
+    h1 { font-size: 1.3em; letter-spacing: 1px; }
+    .result-score { font-size: 2.4em; }
+    .code-display { font-size: 1.2em; letter-spacing: 2px; }
+    th, td { padding: 5px; font-size: 0.82em; }
+    .answer { padding: 10px; font-size: 0.9em; }
+    .answer.correct::after, .answer.wrong-selected::after {
+      position: static;
+      display: inline-block;
+      transform: rotate(-4deg);
+      margin-left: 6px;
+      margin-top: 4px;
+    }
   }
 </style>
 </head>
 <body>
 
-<div class="station-header">Stationsbetrieb · Geschichte</div>
-<h1>Persönlichkeiten des Kalten Krieges</h1>
+<div class="paper">
 
-<!-- ============ SCREEN 1: STARTSEITE ============ -->
 <div id="screen-start" class="screen active">
-  <div class="info-box">
-    <h3>Willkommen!</h3>
-    <p>An dieser Station lernt ihr die wichtigsten Persönlichkeiten des Kalten Krieges kennen. Anschließend testet ihr euer Wissen in einem Quiz.</p>
-    <p><strong>Ablauf:</strong></p>
-    <p>1. Wissenstext lesen<br>
-       2. 10 Quizfragen beantworten<br>
-       3. Ergebnis ins Scoreboard eintragen</p>
+  <div class="classified">★ STRENG GEHEIM ★ NUR FÜR DEN DIENSTGEBRAUCH ★</div>
+
+  <div class="file-header">
+    <span>AKTE Nr. KK-1947/89</span>
+    <span>STUFE: VS-NfD</span>
   </div>
 
-  <h2>Gruppenname</h2>
-  <p>Tragt hier euren Gruppennamen ein:</p>
-  <input type="text" id="group-input" placeholder="z. B. Gruppe Adenauer" maxlength="30" autocomplete="off">
-  <button onclick="startInfo()">Weiter zum Wissenstext →</button>
+  <h1>Persönlichkeiten<br>des Kalten Krieges</h1>
+  <div class="subtitle">— Geheimakte zur Auswertung —</div>
+
+  <p>Diese Akte enthält Dossiers über sechs Schlüsselfiguren des Kalten Krieges. Eure Aufgabe als Nachrichtendienst-Team: <strong>Studiert die Akten</strong> und beweist anschließend euer Wissen in der <strong>Befragung</strong> (10 Fragen).</p>
+
+  <div class="perforation"></div>
+
+  <h2>Team-Identifikation</h2>
+  <label class="input-label">Codename eures Teams:</label>
+  <input type="text" id="group-input" placeholder="z. B. TEAM ALPHA" maxlength="30" autocomplete="off">
+
+  <button id="btn-start" type="button">Akten öffnen ►</button>
+
+  <div class="teacher-link">
+    <a id="teacher-link">▸ Lehrer-Zugang (Scoreboard verwalten)</a>
+  </div>
 </div>
 
-<!-- ============ SCREEN 2: WISSENSTEXT ============ -->
 <div id="screen-info" class="screen">
-  <div class="progress">Schritt 1 von 3 · Wissenstext</div>
+  <div class="classified">★ AKTENSTUDIUM ★</div>
+  <div class="progress-bar">PHASE 1 · DOSSIERS STUDIEREN</div>
 
-  <h2>Die wichtigsten Persönlichkeiten</h2>
-  <p>Lest die folgenden Kurzbiografien aufmerksam durch. Die Informationen helfen euch beim anschließenden Quiz.</p>
+  <h2>Sechs Schlüsselfiguren</h2>
+  <p>Lest die folgenden Dossiers sorgfältig. Im Anschluss folgt eine Befragung von 10 Fragen.</p>
 
-  <div class="person">
-    <div class="person-name">Harry S. Truman (1884–1972)</div>
-    <div class="person-role">33. Präsident der USA (1945–1953)</div>
-    <p>Truman übernahm nach dem Tod Roosevelts 1945 die Präsidentschaft und entschied über den Atombombenabwurf auf Hiroshima und Nagasaki. Er prägte die <strong>Truman-Doktrin</strong> (1947), in der er die Eindämmung des Kommunismus zum Ziel der US-Außenpolitik erklärte. Unter ihm begann auch der <strong>Marshallplan</strong>, ein umfangreiches Wirtschaftshilfeprogramm für Westeuropa. Truman ordnete während der Berlin-Blockade 1948/49 die Luftbrücke an.</p>
+  <div class="dossier">
+    <div class="dossier-id">DOSSIER № 001 · USA</div>
+    <div class="dossier-name">Harry S. Truman</div>
+    <div class="dossier-role">33. Präsident der USA · 1945–1953 · *1884 †1972</div>
+    <p>Truman übernahm 1945 nach Roosevelts Tod die Präsidentschaft und entschied über den Atombombenabwurf auf Hiroshima und Nagasaki. Er prägte die <strong>Truman-Doktrin</strong> (1947), die die Eindämmung des Kommunismus zum außenpolitischen Ziel erklärte. Unter ihm startete der <strong>Marshallplan</strong> (Wirtschaftshilfe für Westeuropa). Während der Berlin-Blockade 1948/49 ordnete er die Luftbrücke an.</p>
   </div>
 
-  <div class="person">
-    <div class="person-name">Josef Stalin (1878–1953)</div>
-    <div class="person-role">Diktator der Sowjetunion (1924–1953)</div>
-    <p>Stalin führte die Sowjetunion durch den Zweiten Weltkrieg und etablierte nach 1945 die kommunistische Herrschaft in den osteuropäischen Staaten („Ostblock"). Er ließ 1948/49 <strong>Westberlin blockieren</strong>, um die Westmächte zum Rückzug zu zwingen. Sein Regime war durch politische Säuberungen, den Gulag und einen ausgeprägten Personenkult geprägt. Stalin starb 1953.</p>
+  <div class="dossier">
+    <div class="dossier-id">DOSSIER № 002 · UdSSR</div>
+    <div class="dossier-name">Josef Stalin</div>
+    <div class="dossier-role">Diktator der Sowjetunion · 1924–1953 · *1878 †1953</div>
+    <p>Stalin führte die UdSSR durch den Zweiten Weltkrieg und etablierte nach 1945 die kommunistische Herrschaft im <strong>Ostblock</strong>. Er ließ 1948/49 <strong>Westberlin blockieren</strong>, um die Westmächte zum Rückzug zu zwingen. Sein Regime war geprägt von politischen Säuberungen, dem Gulag-System und massivem Personenkult.</p>
   </div>
 
-  <div class="person">
-    <div class="person-name">Nikita Chruschtschow (1894–1971)</div>
-    <div class="person-role">Generalsekretär der KPdSU (1953–1964)</div>
-    <p>Chruschtschow übernahm nach Stalins Tod die Macht und leitete mit seiner <strong>Geheimrede 1956</strong> die Entstalinisierung ein, in der er Stalins Verbrechen offen anprangerte. In seine Amtszeit fielen der Bau der <strong>Berliner Mauer</strong> (1961) und die <strong>Kubakrise</strong> (1962), die die Welt an den Rand eines Atomkriegs brachte. 1964 wurde er entmachtet.</p>
+  <div class="dossier">
+    <div class="dossier-id">DOSSIER № 003 · UdSSR</div>
+    <div class="dossier-name">Nikita Chruschtschow</div>
+    <div class="dossier-role">Generalsekretär der KPdSU · 1953–1964 · *1894 †1971</div>
+    <p>Chruschtschow übernahm nach Stalins Tod die Macht. In seiner <strong>Geheimrede 1956</strong> rechnete er mit Stalins Verbrechen ab — Beginn der <strong>Entstalinisierung</strong>. In seine Amtszeit fielen der Bau der <strong>Berliner Mauer</strong> (1961) und die <strong>Kubakrise</strong> (1962), die die Welt an den Rand eines Atomkriegs brachte. 1964 wurde er entmachtet.</p>
   </div>
 
-  <div class="person">
-    <div class="person-name">John F. Kennedy (1917–1963)</div>
-    <div class="person-role">35. Präsident der USA (1961–1963)</div>
-    <p>Kennedy war der jüngste je gewählte US-Präsident. Während der <strong>Kubakrise 1962</strong> verhängte er eine Seeblockade gegen Kuba und zwang die Sowjetunion zum Abzug ihrer Atomraketen. Berühmt wurde sein Berlin-Besuch 1963 mit dem Satz <em>„Ich bin ein Berliner"</em>. Kennedy wurde am 22. November 1963 in Dallas ermordet.</p>
+  <div class="dossier">
+    <div class="dossier-id">DOSSIER № 004 · USA</div>
+    <div class="dossier-name">John F. Kennedy</div>
+    <div class="dossier-role">35. Präsident der USA · 1961–1963 · *1917 †1963</div>
+    <p>Kennedy war der jüngste je gewählte US-Präsident. In der <strong>Kubakrise 1962</strong> verhängte er eine Seeblockade gegen Kuba und zwang die UdSSR zum Abzug ihrer Atomraketen. Bei seinem Berlin-Besuch 1963 prägte er den Satz <em>„Ich bin ein Berliner"</em>. Am 22. November 1963 wurde er in Dallas ermordet.</p>
   </div>
 
-  <div class="person">
-    <div class="person-name">Konrad Adenauer (1876–1967)</div>
-    <div class="person-role">1. Bundeskanzler der BRD (1949–1963)</div>
-    <p>Adenauer (CDU) führte die junge Bundesrepublik konsequent in den <strong>Westen</strong>: Beitritt zur NATO 1955, Gründungsmitglied der EWG 1957. Er setzte auf die <strong>Westintegration</strong> und die Aussöhnung mit Frankreich (Élysée-Vertrag 1963). Eine Wiedervereinigung Deutschlands sah er nur unter westlichen Bedingungen vor. Seine Politik wurde als „Kanzlerdemokratie" bezeichnet.</p>
+  <div class="dossier">
+    <div class="dossier-id">DOSSIER № 005 · BRD</div>
+    <div class="dossier-name">Konrad Adenauer</div>
+    <div class="dossier-role">1. Bundeskanzler der BRD · 1949–1963 · *1876 †1967</div>
+    <p>Adenauer (CDU) führte die junge Bundesrepublik konsequent in den <strong>Westen</strong>: NATO-Beitritt 1955, Gründungsmitglied der EWG 1957. Er setzte auf die <strong>Westintegration</strong> und die Aussöhnung mit Frankreich (Élysée-Vertrag 1963). Eine Wiedervereinigung sah er nur unter westlichen Bedingungen vor. Sein Regierungsstil wurde als „Kanzlerdemokratie" bezeichnet.</p>
   </div>
 
-  <div class="person">
-    <div class="person-name">Willy Brandt (1913–1992)</div>
-    <div class="person-role">4. Bundeskanzler der BRD (1969–1974)</div>
-    <p>Brandt (SPD) war zuvor Regierender Bürgermeister von Berlin (während des Mauerbaus 1961). Als Kanzler leitete er die <strong>Neue Ostpolitik</strong> ein („Wandel durch Annäherung"): Verträge mit Moskau, Warschau und Prag. Sein <strong>Kniefall von Warschau</strong> 1970 wurde zum weltweiten Symbol der Versöhnung. 1971 erhielt er den Friedensnobelpreis. Er trat 1974 nach der Guillaume-Affäre zurück.</p>
+  <div class="dossier">
+    <div class="dossier-id">DOSSIER № 006 · BRD</div>
+    <div class="dossier-name">Willy Brandt</div>
+    <div class="dossier-role">4. Bundeskanzler der BRD · 1969–1974 · *1913 †1992</div>
+    <p>Brandt (SPD) war zuvor Regierender Bürgermeister von Berlin (während des Mauerbaus 1961). Als Kanzler leitete er die <strong>Neue Ostpolitik</strong> ein („Wandel durch Annäherung"): Verträge mit Moskau, Warschau und Prag. Sein <strong>Kniefall von Warschau</strong> 1970 wurde zum weltweiten Symbol der Versöhnung. 1971 erhielt er den Friedensnobelpreis. 1974 trat er nach der Guillaume-Affäre zurück.</p>
   </div>
 
-  <button onclick="startQuiz()">Quiz starten →</button>
-  <button class="btn-secondary" onclick="backToStart()">← Zurück</button>
+  <button id="btn-quiz" type="button">Befragung starten ►</button>
+  <button id="btn-back-start" type="button" class="btn-secondary">◄ Zurück</button>
 </div>
 
-<!-- ============ SCREEN 3: QUIZ ============ -->
 <div id="screen-quiz" class="screen">
-  <div class="progress">Schritt 2 von 3 · <span id="quiz-progress">Frage 1 von 10</span></div>
+  <div class="classified">★ BEFRAGUNG LÄUFT ★</div>
+  <div class="progress-bar" id="quiz-progress">FRAGE 1 / 10</div>
   <div id="quiz-content"></div>
 </div>
 
-<!-- ============ SCREEN 4: AUSWERTUNG ============ -->
 <div id="screen-result" class="screen">
-  <div class="progress">Schritt 3 von 3 · Auswertung</div>
+  <div class="classified">★ AUSWERTUNG ABGESCHLOSSEN ★</div>
 
-  <div class="score-display">
-    <div class="score-label">Eure Punktzahl</div>
-    <div class="score-big"><span id="final-score">0</span> / 10</div>
-    <div class="score-label" id="grade-text">Gut gemacht!</div>
+  <h2>Befragungs&shy;ergebnis</h2>
+
+  <div class="result-block">
+    <div class="result-label">Punktestand · Team <span id="result-team">—</span></div>
+    <div class="result-score"><span id="final-score">0</span>/10</div>
+    <div class="result-grade" id="grade-text">—</div>
   </div>
 
-  <h2>Scoreboard</h2>
-  <p>Alle Gruppen, die diese Station bereits absolviert haben:</p>
-  <div id="scoreboard-container">
-    <div class="loading">Lade Scoreboard…</div>
+  <div class="code-box">
+    <div class="code-box-label">★ Übermittlungs-Code an Lehrkraft ★</div>
+    <div class="code-display" id="result-code">—</div>
+    <div class="code-hint">Diktiert diesen Code der Lehrkraft oder schreibt ihn auf den Stationszettel.</div>
   </div>
 
-  <button class="btn-secondary" onclick="reloadScoreboard()">↻ Scoreboard aktualisieren</button>
-  <button onclick="restart()">Neue Gruppe starten</button>
+  <h2>Bisherige Teams (dieses Gerät)</h2>
+  <p style="font-size: 0.85em; font-style: italic;">Hinweis: Diese Liste zeigt nur Teams, die auf <em>diesem Handy</em> gespielt haben. Die klassenweite Bestenliste führt die Lehrkraft.</p>
+  <div id="local-scoreboard"></div>
+
+  <button id="btn-restart" type="button">Neues Team starten</button>
 
   <div class="footer-note">
-    Stationsbetrieb Kalter Krieg · Persönlichkeiten
+    Akte KK-1947/89 · Stationsbetrieb Geschichte · Kalter Krieg
   </div>
 </div>
 
+<div id="screen-teacher" class="screen">
+  <div class="classified">★ LEHRER-ZUGANG ★</div>
+  <h2>Klassen-Scoreboard</h2>
+  <p>Tragt hier die <strong>Übermittlungs-Codes</strong> der Teams ein. Format: <code>TEAMNAME-PUNKTE-PRÜFZIFFER</code></p>
+
+  <label class="input-label">Code eingeben:</label>
+  <input type="text" id="code-input" placeholder="z. B. ALPHA-8-K3" autocomplete="off" style="text-transform: uppercase;">
+  <button id="btn-add-code" type="button">Code hinzufügen ►</button>
+  <div id="code-feedback" style="margin-top: 8px;"></div>
+
+  <h2 style="margin-top: 24px;">Klassen-Bestenliste</h2>
+  <div id="teacher-scoreboard"></div>
+
+  <button id="btn-clear-board" type="button" class="btn-secondary" style="margin-top: 18px;">⚠ Scoreboard zurücksetzen</button>
+  <button id="btn-back-from-teacher" type="button" class="btn-secondary">◄ Zurück zum Start</button>
+</div>
+
+</div>
+
 <script>
-// ============ QUIZ-DATEN ============
+'use strict';
+
 const questions = [
-  {
-    q: "Welcher US-Präsident verkündete 1947 die nach ihm benannte Doktrin zur Eindämmung des Kommunismus?",
-    a: ["John F. Kennedy", "Harry S. Truman", "Franklin D. Roosevelt", "Dwight D. Eisenhower"],
-    correct: 1
-  },
-  {
-    q: "Wer war von 1949 bis 1963 erster Bundeskanzler der Bundesrepublik Deutschland?",
-    a: ["Willy Brandt", "Helmut Schmidt", "Konrad Adenauer", "Ludwig Erhard"],
-    correct: 2
-  },
-  {
-    q: "Welcher sowjetische Politiker leitete 1956 mit seiner Geheimrede die Entstalinisierung ein?",
-    a: ["Leonid Breschnew", "Josef Stalin", "Michail Gorbatschow", "Nikita Chruschtschow"],
-    correct: 3
-  },
-  {
-    q: "Wer ließ 1948/49 Westberlin blockieren?",
-    a: ["Stalin", "Chruschtschow", "Lenin", "Breschnew"],
-    correct: 0
-  },
-  {
-    q: "Von welchem Bundeskanzler stammt die „Neue Ostpolitik" und der berühmte Kniefall von Warschau?",
-    a: ["Konrad Adenauer", "Helmut Kohl", "Willy Brandt", "Kurt Georg Kiesinger"],
-    correct: 2
-  },
-  {
-    q: "Welcher Präsident sagte 1963 in Berlin den berühmten Satz „Ich bin ein Berliner"?",
-    a: ["Harry S. Truman", "Lyndon B. Johnson", "Richard Nixon", "John F. Kennedy"],
-    correct: 3
-  },
-  {
-    q: "Während welcher Krise verhängte Kennedy 1962 eine Seeblockade gegen Kuba?",
-    a: ["Berlin-Blockade", "Kubakrise", "Suezkrise", "Ungarn-Aufstand"],
-    correct: 1
-  },
-  {
-    q: "Welche außenpolitische Linie verfolgte Adenauer konsequent?",
-    a: ["Bündnislosigkeit", "Annäherung an die Sowjetunion", "Westintegration", "Wiedervereinigung um jeden Preis"],
-    correct: 2
-  },
-  {
-    q: "Wer war Regierender Bürgermeister von Berlin, als 1961 die Mauer gebaut wurde?",
-    a: ["Konrad Adenauer", "Willy Brandt", "Ernst Reuter", "Richard von Weizsäcker"],
-    correct: 1
-  },
-  {
-    q: "Welcher Politiker erhielt 1971 für seine Entspannungspolitik den Friedensnobelpreis?",
-    a: ["Konrad Adenauer", "John F. Kennedy", "Willy Brandt", "Nikita Chruschtschow"],
-    correct: 2
-  }
+  { q: "Welcher US-Präsident verkündete 1947 die Doktrin zur Eindämmung des Kommunismus?",
+    a: ["John F. Kennedy", "Harry S. Truman", "Franklin D. Roosevelt", "Dwight D. Eisenhower"], correct: 1 },
+  { q: "Wer war von 1949 bis 1963 erster Bundeskanzler der BRD?",
+    a: ["Willy Brandt", "Helmut Schmidt", "Konrad Adenauer", "Ludwig Erhard"], correct: 2 },
+  { q: "Welcher sowjetische Politiker leitete 1956 mit seiner Geheimrede die Entstalinisierung ein?",
+    a: ["Leonid Breschnew", "Josef Stalin", "Michail Gorbatschow", "Nikita Chruschtschow"], correct: 3 },
+  { q: "Wer ließ 1948/49 Westberlin blockieren?",
+    a: ["Stalin", "Chruschtschow", "Lenin", "Breschnew"], correct: 0 },
+  { q: "Von welchem Bundeskanzler stammt die „Neue Ostpolitik\" und der Kniefall von Warschau?",
+    a: ["Konrad Adenauer", "Helmut Kohl", "Willy Brandt", "Kurt Georg Kiesinger"], correct: 2 },
+  { q: "Welcher Präsident sagte 1963 in Berlin „Ich bin ein Berliner\"?",
+    a: ["Harry S. Truman", "Lyndon B. Johnson", "Richard Nixon", "John F. Kennedy"], correct: 3 },
+  { q: "Während welcher Krise verhängte Kennedy 1962 eine Seeblockade gegen Kuba?",
+    a: ["Berlin-Blockade", "Kubakrise", "Suezkrise", "Ungarn-Aufstand"], correct: 1 },
+  { q: "Welche außenpolitische Linie verfolgte Adenauer konsequent?",
+    a: ["Bündnislosigkeit", "Annäherung an die UdSSR", "Westintegration", "Wiedervereinigung um jeden Preis"], correct: 2 },
+  { q: "Wer war Regierender Bürgermeister von Berlin, als 1961 die Mauer gebaut wurde?",
+    a: ["Konrad Adenauer", "Willy Brandt", "Ernst Reuter", "Richard von Weizsäcker"], correct: 1 },
+  { q: "Welcher Politiker erhielt 1971 für seine Entspannungspolitik den Friedensnobelpreis?",
+    a: ["Konrad Adenauer", "John F. Kennedy", "Willy Brandt", "Nikita Chruschtschow"], correct: 2 }
 ];
 
-// ============ STATE ============
 let groupName = "";
 let currentQuestion = 0;
 let score = 0;
 let answered = false;
 
-// ============ SCREEN MANAGEMENT ============
 function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const screens = document.querySelectorAll('.screen');
+  for (let i = 0; i < screens.length; i++) screens[i].classList.remove('active');
   document.getElementById(id).classList.add('active');
   window.scrollTo(0, 0);
 }
 
-// ============ START ============
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = String(str);
+  return div.innerHTML;
+}
+
+function checksum(name, score) {
+  const s = (name.toUpperCase() + score).split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  return chars[s % chars.length] + chars[(s * 7) % chars.length];
+}
+
+function buildCode(name, score) {
+  const clean = name.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  return clean + '-' + score + '-' + checksum(clean, score);
+}
+
+function parseCode(code) {
+  const parts = code.toUpperCase().trim().split('-');
+  if (parts.length !== 3) return null;
+  const name = parts[0];
+  const scoreNum = parseInt(parts[1], 10);
+  const check = parts[2];
+  if (isNaN(scoreNum) || scoreNum < 0 || scoreNum > 10) return null;
+  if (!name || name.length === 0) return null;
+  if (checksum(name, scoreNum) !== check) return null;
+  return { name: name, score: scoreNum };
+}
+
+const STORAGE_KEY_LOCAL = 'kk_local_scores_v1';
+const STORAGE_KEY_TEACHER = 'kk_teacher_scores_v1';
+
+function loadLocal() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY_LOCAL) || '[]'); }
+  catch (e) { return []; }
+}
+
+function saveLocal(entry) {
+  const list = loadLocal();
+  list.push(entry);
+  try { localStorage.setItem(STORAGE_KEY_LOCAL, JSON.stringify(list)); }
+  catch (e) {}
+}
+
+function loadTeacher() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY_TEACHER) || '[]'); }
+  catch (e) { return []; }
+}
+
+function saveTeacher(list) {
+  try { localStorage.setItem(STORAGE_KEY_TEACHER, JSON.stringify(list)); }
+  catch (e) {}
+}
+
 function startInfo() {
   const input = document.getElementById('group-input');
   const name = input.value.trim();
   if (!name) {
-    alert('Bitte gebt einen Gruppennamen ein!');
+    alert('Bitte gebt einen Codenamen für euer Team ein.');
     input.focus();
     return;
   }
   groupName = name;
   showScreen('screen-info');
-}
-
-function backToStart() {
-  showScreen('screen-start');
 }
 
 function startQuiz() {
@@ -424,20 +714,40 @@ function startQuiz() {
   renderQuestion();
 }
 
-// ============ QUIZ ============
 function renderQuestion() {
   answered = false;
   const q = questions[currentQuestion];
-  document.getElementById('quiz-progress').textContent = `Frage ${currentQuestion + 1} von ${questions.length}`;
+  document.getElementById('quiz-progress').textContent = 'FRAGE ' + (currentQuestion + 1) + ' / ' + questions.length;
 
-  let html = `<div class="question-text">${q.q}</div>`;
-  q.a.forEach((answer, i) => {
-    html += `<div class="answer" onclick="selectAnswer(${i})" id="answer-${i}">${String.fromCharCode(65 + i)}) ${answer}</div>`;
+  const container = document.getElementById('quiz-content');
+  container.innerHTML = '';
+
+  const qDiv = document.createElement('div');
+  qDiv.className = 'question-text';
+  const num = String(currentQuestion + 1).padStart(2, '0');
+  qDiv.innerHTML = '<span class="question-num">№ ' + num + '</span>' + escapeHtml(q.q);
+  container.appendChild(qDiv);
+
+  q.a.forEach(function(answer, i) {
+    const aDiv = document.createElement('div');
+    aDiv.className = 'answer';
+    aDiv.id = 'answer-' + i;
+    aDiv.textContent = String.fromCharCode(65 + i) + ')  ' + answer;
+    aDiv.addEventListener('click', function() { selectAnswer(i); });
+    container.appendChild(aDiv);
   });
-  html += `<div id="feedback-container"></div>`;
-  html += `<button id="next-btn" onclick="nextQuestion()" disabled>Weiter →</button>`;
 
-  document.getElementById('quiz-content').innerHTML = html;
+  const fbDiv = document.createElement('div');
+  fbDiv.id = 'feedback-container';
+  container.appendChild(fbDiv);
+
+  const nextBtn = document.createElement('button');
+  nextBtn.id = 'next-btn';
+  nextBtn.type = 'button';
+  nextBtn.disabled = true;
+  nextBtn.textContent = currentQuestion + 1 === questions.length ? 'Befragung abschließen ►' : 'Weiter ►';
+  nextBtn.addEventListener('click', nextQuestion);
+  container.appendChild(nextBtn);
 }
 
 function selectAnswer(idx) {
@@ -445,130 +755,133 @@ function selectAnswer(idx) {
   answered = true;
 
   const q = questions[currentQuestion];
-  const answers = document.querySelectorAll('.answer');
-
-  answers.forEach((el, i) => {
-    el.classList.add('disabled');
-    if (i === q.correct) el.classList.add('correct');
-    else if (i === idx) el.classList.add('wrong');
-  });
-
   const isCorrect = idx === q.correct;
   if (isCorrect) score++;
 
+  const answers = document.querySelectorAll('.answer');
+  answers.forEach(function(el, i) {
+    el.classList.add('disabled');
+    if (i === q.correct) el.classList.add('correct');
+    else if (i === idx) el.classList.add('wrong-selected');
+    else el.classList.add('wrong');
+  });
+
   const fb = document.getElementById('feedback-container');
-  fb.innerHTML = `<div class="feedback">${isCorrect ? '✓ Richtig!' : '✗ Leider falsch. Richtige Antwort: ' + String.fromCharCode(65 + q.correct)}</div>`;
+  fb.innerHTML = '<div class="feedback">' + (isCorrect ? '✓ Information bestätigt' : '✗ Falsche Information') + '</div>';
 
   document.getElementById('next-btn').disabled = false;
 }
 
 function nextQuestion() {
   currentQuestion++;
-  if (currentQuestion >= questions.length) {
-    finishQuiz();
-  } else {
-    renderQuestion();
-  }
+  if (currentQuestion >= questions.length) finishQuiz();
+  else renderQuestion();
 }
 
-// ============ ERGEBNIS ============
-async function finishQuiz() {
+function finishQuiz() {
+  document.getElementById('result-team').textContent = groupName;
   document.getElementById('final-score').textContent = score;
 
-  let grade = "";
-  if (score === 10) grade = "Hervorragend! 🏆";
-  else if (score >= 8) grade = "Sehr gut!";
-  else if (score >= 6) grade = "Gut gemacht!";
-  else if (score >= 4) grade = "Da geht noch was!";
-  else grade = "Lest den Text nochmal in Ruhe!";
+  let grade;
+  if (score === 10) grade = "★ AUSZEICHNUNG ★ Top-Agenten!";
+  else if (score >= 8) grade = "Sehr gute Aufklärungsarbeit";
+  else if (score >= 6) grade = "Solide Erkenntnisse";
+  else if (score >= 4) grade = "Akten erneut studieren";
+  else grade = "Nachschulung empfohlen";
   document.getElementById('grade-text').textContent = grade;
 
+  const code = buildCode(groupName, score);
+  document.getElementById('result-code').textContent = code;
+
+  saveLocal({ group: groupName, score: score, code: code, ts: Date.now() });
+  renderLocalBoard();
+
   showScreen('screen-result');
-
-  // Eintrag speichern
-  await saveScore();
-  await loadScoreboard();
 }
 
-// ============ SCOREBOARD (PERSISTENT STORAGE) ============
-async function saveScore() {
-  try {
-    const entry = {
-      group: groupName,
-      score: score,
-      timestamp: Date.now()
-    };
-    // Eindeutiger Key pro Eintrag
-    const key = `score:${Date.now()}:${Math.random().toString(36).substring(2, 8)}`;
-    await window.storage.set(key, JSON.stringify(entry), true); // shared = true
-  } catch (err) {
-    console.error('Speichern fehlgeschlagen:', err);
+function renderLocalBoard() {
+  const list = loadLocal().slice().sort(function(a, b) { return b.score - a.score || a.ts - b.ts; });
+  const container = document.getElementById('local-scoreboard');
+  if (list.length === 0) {
+    container.innerHTML = '<p style="font-style:italic;">— keine Einträge —</p>';
+    return;
+  }
+  let html = '<table><thead><tr><th>#</th><th>Team</th><th>Punkte</th></tr></thead><tbody>';
+  list.forEach(function(e, i) {
+    const own = (e.group === groupName && e.score === score) ? 'own-group' : '';
+    html += '<tr class="' + own + '"><td>' + (i + 1) + '</td><td>' + escapeHtml(e.group) + '</td><td>' + e.score + '/10</td></tr>';
+  });
+  html += '</tbody></table>';
+  container.innerHTML = html;
+}
+
+function showTeacher() {
+  showScreen('screen-teacher');
+  renderTeacherBoard();
+  document.getElementById('code-feedback').innerHTML = '';
+  document.getElementById('code-input').value = '';
+}
+
+function addCode() {
+  const input = document.getElementById('code-input');
+  const fb = document.getElementById('code-feedback');
+  const raw = input.value.trim();
+  if (!raw) {
+    fb.innerHTML = '<div class="feedback" style="color: var(--red-stamp); border-color: var(--red-stamp);">Bitte Code eingeben</div>';
+    return;
+  }
+  const parsed = parseCode(raw);
+  if (!parsed) {
+    fb.innerHTML = '<div class="feedback" style="color: var(--red-stamp); border-color: var(--red-stamp);">✗ Ungültiger Code</div>';
+    return;
+  }
+  const list = loadTeacher();
+  if (list.some(function(e) { return e.name === parsed.name && e.score === parsed.score; })) {
+    fb.innerHTML = '<div class="feedback">⚠ Team bereits eingetragen</div>';
+    return;
+  }
+  list.push({ name: parsed.name, score: parsed.score, ts: Date.now() });
+  saveTeacher(list);
+  fb.innerHTML = '<div class="feedback">✓ Team ' + escapeHtml(parsed.name) + ' (' + parsed.score + '/10) eingetragen</div>';
+  input.value = '';
+  renderTeacherBoard();
+}
+
+function renderTeacherBoard() {
+  const list = loadTeacher().slice().sort(function(a, b) { return b.score - a.score || a.ts - b.ts; });
+  const container = document.getElementById('teacher-scoreboard');
+  if (list.length === 0) {
+    container.innerHTML = '<p style="font-style:italic; margin-top: 8px;">— noch keine Teams eingetragen —</p>';
+    return;
+  }
+  let html = '<table><thead><tr><th>Rang</th><th>Team</th><th>Punkte</th><th></th></tr></thead><tbody>';
+  list.forEach(function(e, i) {
+    const medal = i === 0 ? '🥇 ' : i === 1 ? '🥈 ' : i === 2 ? '🥉 ' : '';
+    html += '<tr><td>' + medal + (i + 1) + '</td><td>' + escapeHtml(e.name) + '</td><td>' + e.score + '/10</td><td><button class="delete-btn" data-name="' + escapeHtml(e.name) + '" data-score="' + e.score + '" data-ts="' + e.ts + '" type="button">Löschen</button></td></tr>';
+  });
+  html += '</tbody></table>';
+  container.innerHTML = html;
+
+  container.querySelectorAll('.delete-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const name = btn.getAttribute('data-name');
+      const sc = parseInt(btn.getAttribute('data-score'), 10);
+      const ts = parseInt(btn.getAttribute('data-ts'), 10);
+      const original = loadTeacher();
+      const newList = original.filter(function(e) { return !(e.name === name && e.score === sc && e.ts === ts); });
+      saveTeacher(newList);
+      renderTeacherBoard();
+    });
+  });
+}
+
+function clearBoard() {
+  if (confirm('Alle eingetragenen Teams wirklich löschen?')) {
+    saveTeacher([]);
+    renderTeacherBoard();
   }
 }
 
-async function loadScoreboard() {
-  const container = document.getElementById('scoreboard-container');
-  container.innerHTML = '<div class="loading">Lade Scoreboard…</div>';
-
-  try {
-    const list = await window.storage.list('score:', true);
-    if (!list || !list.keys || list.keys.length === 0) {
-      container.innerHTML = '<div class="error">Noch keine Einträge vorhanden.</div>';
-      return;
-    }
-
-    // Alle Einträge laden
-    const entries = [];
-    for (const key of list.keys) {
-      try {
-        const result = await window.storage.get(key, true);
-        if (result && result.value) {
-          entries.push(JSON.parse(result.value));
-        }
-      } catch (e) {
-        // Einzelner Eintrag fehlerhaft – überspringen
-      }
-    }
-
-    if (entries.length === 0) {
-      container.innerHTML = '<div class="error">Noch keine Einträge vorhanden.</div>';
-      return;
-    }
-
-    // Sortieren: nach Punkten (absteigend), dann nach Zeit (aufsteigend = früher = besser)
-    entries.sort((a, b) => {
-      if (b.score !== a.score) return b.score - a.score;
-      return a.timestamp - b.timestamp;
-    });
-
-    let html = '<table><thead><tr><th>Rang</th><th>Gruppe</th><th>Punkte</th></tr></thead><tbody>';
-    entries.forEach((e, i) => {
-      const isOwn = e.group === groupName && e.score === score;
-      const rankClass = i < 3 ? `rank-${i + 1}` : '';
-      const ownClass = isOwn ? 'own-group' : '';
-      const cls = [rankClass, ownClass].filter(Boolean).join(' ');
-      const safeName = escapeHtml(e.group);
-      html += `<tr class="${cls}"><td>${i + 1}</td><td>${safeName}</td><td>${e.score} / 10</td></tr>`;
-    });
-    html += '</tbody></table>';
-    container.innerHTML = html;
-  } catch (err) {
-    console.error('Scoreboard laden fehlgeschlagen:', err);
-    container.innerHTML = '<div class="error">Scoreboard konnte nicht geladen werden.</div>';
-  }
-}
-
-async function reloadScoreboard() {
-  await loadScoreboard();
-}
-
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
-}
-
-// ============ NEUSTART ============
 function restart() {
   groupName = "";
   currentQuestion = 0;
@@ -576,6 +889,24 @@ function restart() {
   document.getElementById('group-input').value = "";
   showScreen('screen-start');
 }
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('btn-start').addEventListener('click', startInfo);
+  document.getElementById('btn-quiz').addEventListener('click', startQuiz);
+  document.getElementById('btn-back-start').addEventListener('click', function() { showScreen('screen-start'); });
+  document.getElementById('btn-restart').addEventListener('click', restart);
+  document.getElementById('teacher-link').addEventListener('click', showTeacher);
+  document.getElementById('btn-add-code').addEventListener('click', addCode);
+  document.getElementById('btn-back-from-teacher').addEventListener('click', function() { showScreen('screen-start'); });
+  document.getElementById('btn-clear-board').addEventListener('click', clearBoard);
+
+  document.getElementById('group-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') startInfo();
+  });
+  document.getElementById('code-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') addCode();
+  });
+});
 </script>
 </body>
 </html>
